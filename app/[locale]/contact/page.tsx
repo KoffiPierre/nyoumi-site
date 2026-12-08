@@ -45,12 +45,23 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const profile = getProfile(locale);
   const social = getSocialLinks();
 
-  const lines = [
-    { label: c.email, value: profile.email, href: `mailto:${profile.email}` },
-    { label: c.phone, value: profile.phoneDisplay, href: `tel:${profile.phone}` },
-    { label: c.location, value: profile.address },
-    { label: c.languages, value: profile.languages },
-  ].filter((l) => l.value);
+  const lines: { label: string; items: { value: string; href?: string }[] }[] = [
+    {
+      label: c.email,
+      items: [profile.email, profile.email2].filter(Boolean).map((e) => ({ value: e, href: `mailto:${e}` })),
+    },
+    {
+      label: c.phone,
+      items: [
+        { value: profile.phoneDisplay, href: `tel:${profile.phone}` },
+        { value: profile.phone2Display, href: `tel:${profile.phone2}` },
+      ].filter((p) => p.value),
+    },
+    { label: c.location, items: [{ value: profile.address }] },
+    { label: c.languages, items: [{ value: profile.languages }] },
+  ]
+    .map((l) => ({ ...l, items: l.items.filter((i) => i.value) }))
+    .filter((l) => l.items.length > 0);
 
   return (
     <>
@@ -63,7 +74,15 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 {lines.map((line) => (
                   <li key={line.label}>
                     <span>{line.label}</span>
-                    {line.href ? <a href={line.href}>{line.value}</a> : <strong>{line.value}</strong>}
+                    {line.items.map((item) =>
+                      item.href ? (
+                        <a key={item.value} href={item.href}>
+                          {item.value}
+                        </a>
+                      ) : (
+                        <strong key={item.value}>{item.value}</strong>
+                      ),
+                    )}
                   </li>
                 ))}
               </ul>

@@ -80,8 +80,11 @@ export interface SiteProfile {
   origin: string;
   doctorate: string;
   email: string;
+  email2: string;
   phone: string;
   phoneDisplay: string;
+  phone2: string;
+  phone2Display: string;
   address: string;
   languages: string;
   stats: { value: string; label: string }[];
@@ -103,6 +106,9 @@ export function getProfile(locale: Locale): SiteProfile {
     email: str(p.email),
     phone: str(p.telephone).replace(/\s/g, ''),
     phoneDisplay: str(p.telephone_affiche) || str(p.telephone),
+    email2: str(p.email_2),
+    phone2: str(p.telephone_2).replace(/\s/g, ''),
+    phone2Display: str(p.telephone_2_affiche) || str(p.telephone_2),
     address: t(p, 'adresse', locale),
     languages: t(p, 'langues', locale),
     stats: list(p.chiffres).map((c) => ({ value: str(c.valeur), label: t(c, 'libelle', locale) })),

@@ -262,8 +262,11 @@ collections:
           - { label: Doctorat (court), name: doctorat, widget: string }
           - { label: Doctorat en anglais, name: doctorat_en, widget: string, required: false }
           - { label: Email, name: email, widget: string }
+          - { label: Second email, name: email_2, widget: string, required: false }
           - { label: Téléphone (format international, sans espaces), name: telephone, widget: string, hint: "Ex. : +212766331322" }
           - { label: Téléphone (tel qu'affiché), name: telephone_affiche, widget: string }
+          - { label: Second téléphone (format international, sans espaces), name: telephone_2, widget: string, required: false }
+          - { label: Second téléphone (tel qu'affiché), name: telephone_2_affiche, widget: string, required: false }
           - { label: Adresse, name: adresse, widget: string }
           - { label: Adresse en anglais, name: adresse_en, widget: string, required: false }
           - { label: Langues parlées, name: langues, widget: string }
