@@ -33,7 +33,9 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
 
           <div className={styles.reach}>
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            {profile.email2 && <a href={`mailto:${profile.email2}`}>{profile.email2}</a>}
             <a href={`tel:${profile.phone}`}>{profile.phoneDisplay}</a>
+            {profile.phone2 && <a href={`tel:${profile.phone2}`}>{profile.phone2Display}</a>}
             <span>{profile.address}</span>
           </div>
         </div>
